@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kavruka & Co. | Kahve Sanatı & Özel Seçkiler</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            roast: {
+              50: '#FDF8F5',
+              100: '#F7EDE4',
+              200: '#ECCDBA',
+              600: '#945327',
+              800: '#4A2612',
+              900: '#231209',
+            },
+            accent: '#D97706'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .cart-drawer-open { transform: translateX(0); }
+    .cart-drawer-closed { transform: translateX(100%); }
+  </style>
+</head>
+<body class="bg-roast-50 text-stone-900 font-sans antialiased selection:bg-roast-200">
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-roast-100">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-roast-900 flex items-center justify-center text-amber-400">
+          <i data-lucide="coffee" class="w-5 h-5"></i>
+        </div>
+        <span class="font-extrabold text-2xl tracking-tight text-roast-900">KAVRUKA<span class="text-accent">.</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-stone-600">
+        <a href="#rehber" class="hover:text-roast-900 transition">Demleme Rehberi</a>
+        <a href="#urunler" class="hover:text-roast-900 transition">Özel Çekirdekler</a>
+        <a href="#ekipmanlar" class="hover:text-roast-900 transition">Ekipmanlar</a>
+        <a href="#tuketim" class="hover:text-roast-900 transition">Tadım & Tüketim</a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button id="cartBtn" class="relative p-3 rounded-full bg-roast-100 hover:bg-roast-200 transition text-roast-900">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span id="cartCount" class="absolute -top-1 -right-1 bg-roast-900 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="relative overflow-hidden bg-roast-900 text-white py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-amber-300 text-xs font-semibold tracking-wide uppercase">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 3. Nesil Kahve Kültürü
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.1]">
+          Çekirdekten Fincana <br/><span class="text-amber-400">Kusursuz Deneyim.</span>
+        </h1>
+        <p class="text-stone-300 text-lg max-w-lg leading-relaxed">
+          Taze kavrulmuş nitelikli kahve çekirdekleri, bilimsel demleme parametreleri ve profesyonel barista ekipmanları bir arada.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-4">
+          <a href="#urunler" class="px-8 py-4 bg-amber-500 hover:bg-amber-600 text-roast-900 font-bold rounded-2xl transition shadow-lg shadow-amber-500/20">Kahveleri Keşfet</a>
+          <a href="#rehber" class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-2xl transition backdrop-blur-sm">Demleme Rehberi</a>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="relative mx-auto max-w-md rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" alt="Specialty Coffee" class="w-full h-[450px] object-cover" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Demleme Rehberi (Interactive Guide) -->
+  <section id="rehber" class="py-24 max-w-7xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="text-accent font-bold tracking-wider text-xs uppercase">Bilgi Merkezi</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-roast-900 mt-2">Doğru Demleme Teknikleri</h2>
+      <p class="text-stone-600 mt-4 text-sm sm:text-base">Mükemmel bir fincan elde etmek için su sıcaklığı, öğütüm derecesi ve demleme oranı kritik önem taşır.</p>
+    </div>
+
+    <!-- Guide Grid -->
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- V60 -->
+      <div class="bg-white p-8 rounded-3xl border border-roast-100 hover:shadow-xl transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 bg-amber-50 text-accent rounded-2xl flex items-center justify-center mb-6">
+            <i data-lucide="droplet" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-roast-900">V60 Pour-Over</h3>
+          <p class="text-stone-600 text-sm mt-2">Temiz, berrak ve kahvenin tüm asidite profilini öne çıkaran damlatma yöntemi.</p>
+          <ul class="mt-6 space-y-2 text-xs text-stone-500 font-medium">
+            <li class="flex justify-between border-b border-stone-100 pb-2"><span>Oran:</span> <strong class="text-stone-800">1:16 (15g kahve / 240ml su)</strong></li>
+            <li class="flex justify-between border-b border-stone-100 pb-2"><span>Sıcaklık:</span> <strong class="text-stone-800">92°C - 94°C</strong></li>
+            <li class="flex justify-between border-b border-stone-100 pb-2"><span>Öğütüm:</span> <strong class="text-stone-800">Orta - İnce</strong></li>
+            <li class="flex justify-between"><span>Süre:</span> <strong class="text-stone-800">2:45 - 3:00 dk</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Aeropress -->
+      <div class="bg-white p-8 rounded-3xl border border-roast-100 hover:shadow-xl transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 bg-amber-50 text-accent rounded-2xl flex items-center justify-center mb-6">
+            <i data-lucide="gauge" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-roast-900">AeroPress</h3>
+          <p class="text-stone-600 text-sm mt-2">Hava basıncıyla gövdesi yüksek, tatlı aromaları belirgin ve hızlı demleme.</p>
+          <ul class="mt-6 space-y-2 text-xs text-stone-500 font-medium">
+            <li class="flex justify-between border-b border-stone-100 pb-2"><span>Oran:</span> <strong class="text-stone-800">1:14 (16g kahve / 225ml su)</strong></li>
+            <li class="flex justify-between border-b border-stone-100 pb-2"><span>Sıcaklık:</span> <strong class="text-stone-800">88°C - 90°C</strong></li>
+            <li class="flex justify-between border-b border-stone-100 pb-2"><span>Öğütüm:</span> <strong class="text-stone-800">İnce - Orta</strong></li>
+            <li class="flex justify-between"><span>Süre:</span> <strong class="text-stone-800">1:30 - 2:00 dk</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Cold Brew -->
+      <div class="bg-white p-8 rounded-3xl border border-roast-100 hover:shadow-xl transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 bg-amber-50 text-accent rounded-2xl flex items-center justify-center mb-6">
+            <i data-lucide="snowflake" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-xl font-bold text-roast-900">Cold Brew</h3>
+          <p class="text-stone-600 text-sm mt-2">Soğuk suyla uzun süreli ekstraksiyon; asiditesi düşük, çikolatamsı ve ferahlatıcı.</p>
+          <ul class="mt-6 space-y-2 text-xs text-stone-500 font-medium">
+            <li class="flex justify-between border-b border-stone-100 pb-2"><span>Oran:</span> <strong class="text-stone-800">1:8 (Konsantre)</strong></li>
+            <li class="flex justify-between border-b border-stone-100 pb-2"><span>Sıcaklık:</span> <strong class="text-stone-800">Oda / Soğuk Su</strong></li>
+            <li class="flex justify-between border-b border-stone-100 pb-2"><span>Öğütüm:</span> <strong class="text-stone-800">Oldukça Kalın</strong></li>
+            <li class="flex justify-between"><span>Süre:</span> <strong class="text-stone-800">16 - 20 Saat</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- E-Ticaret / Ürünler Section -->
+  <section id="urunler" class="py-24 bg-white border-y border-roast-100">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+        <div>
+          <span class="text-accent font-bold tracking-wider text-xs uppercase">Mağaza</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-roast-900 mt-2">Haftalık Taze Kavrumlar</h2>
+        </div>
+        
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap gap-2 p-1.5 bg-roast-50 rounded-2xl border border-roast-100" id="filterContainer">
+          <button class="filter-btn active px-5 py-2.5 rounded-xl text-xs font-bold bg-roast-900 text-white transition" data-category="all">Tümü</button>
+          <button class="filter-btn px-5 py-2.5 rounded-xl text-xs font-bold text-stone-600 hover:text-roast-900 transition" data-category="cekirdek">Kahve Çekirdekleri</button>
+          <button class="filter-btn px-5 py-2.5 rounded-xl text-xs font-bold text-stone-600 hover:text-roast-900 transition" data-category="ekipman">Ekipman</button>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Javascript renders products here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Tüketim & Tadım İpuçları -->
+  <section id="tuketim" class="py-24 max-w-7xl mx-auto px-6">
+    <div class="bg-roast-900 rounded-[2.5rem] text-white p-8 sm:p-16 relative overflow-hidden">
+      <div class="relative z-10 max-w-2xl space-y-6">
+        <span class="text-amber-400 font-bold tracking-widest text-xs uppercase">Barista Notları</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold">Kahvenizi Saklarken Dikkat Etmeniz Gereken 3 Altın Kural</h2>
+        <div class="space-y-4 text-stone-300 text-sm sm:text-base leading-relaxed">
+          <p><strong class="text-white">1. Oksijen ve Nem Düşmandır:</strong> Kahvenizi asla buzdolabında saklamayın. Nem çekirdeğin yağ yapısını bozar. Tek yönlü valfli ve hava geçirmez ambalajında tutun.</p>
+          <p><strong class="text-white">2. Demlemeden Hemen Önce Öğütün:</strong> Öğütülen kahve 15 dakika içinde uçucu aromalarının %60'ını kaybeder.</p>
+          <p><strong class="text-white">3. Su Kalitesi:</strong> Bir fincan kahvenin %98'i sudur. Düşük sertlikte ve filtrelenmiş su tat profilini iki katına çıkarır.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div id="cartBackdrop" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-6 border-b border-stone-100 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-roast-900"></i>
+        <h3 class="font-bold text-lg text-roast-900">Sepetiniz</h3>
+      </div>
+      <button id="closeCartBtn" class="p-2 text-stone-400 hover:text-stone-700 rounded-lg">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Items dynamically populated -->
+      <p id="emptyCartText" class="text-center text-stone-400 py-12 text-sm">Sepetiniz henüz boş.</p>
+    </div>
+
+    <div class="p-6 border-t border-stone-100 space-y-4 bg-roast-50">
+      <div class="flex justify-between items-center text-sm font-semibold text-stone-600">
+        <span>Toplam Tutar:</span>
+        <span id="cartTotal" class="text-xl font-extrabold text-roast-900">0 ₺</span>
+      </div>
+      <button class="w-full py-4 bg-roast-900 hover:bg-black text-white font-bold rounded-xl transition flex items-center justify-center gap-2">
+        Siparişi Tamamla <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Script Logic -->
+  <script>
+    // Product Data
+    const products = [
+      {
+        id: 1,
+        name: "Etiyopya Yirgacheffe",
+        category: "cekirdek",
+        price: 340,
+        notes: "Yasemin, Bergamot, Narenciye",
+        image: "https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        name: "Kolombiya Supremo",
+        category: "cekirdek",
+        price: 310,
+        notes: "Kırmızı Elma, Karamel, Fındık",
+        image: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        name: "Hario V60 Cam Dripper 02",
+        category: "ekipman",
+        price: 850,
+        notes: "Isıya Dayanıklı Japon Camı",
+        image: "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        name: "Guatemala Antigua",
+        category: "cekirdek",
+        price: 325,
+        notes: "Bitter Çikolata, Baharat, Kakao",
+        image: "https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    let cart = [];
+
+    // Render Products
+    const productGrid = document.getElementById('productGrid');
+    function renderProducts(items) {
+      productGrid.innerHTML = items.map(product => `
+        <div class="bg-white rounded-3xl border border-roast-100 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col group">
+          <div class="h-48 overflow-hidden bg-roast-100 relative">
+            <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-roast-900 text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md">
+              ${product.category === 'cekirdek' ? 'Özel Çekirdek' : 'Ekipman'}
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-bold text-roast-900 text-lg group-hover:text-accent transition">${product.name}</h3>
+              <p class="text-xs text-stone-500 mt-1">${product.notes}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <span class="text-xl font-extrabold text-roast-900">${product.price} ₺</span>
+              <button onclick="addToCart(${product.id})" class="p-3 bg-roast-100 hover:bg-roast-900 hover:text-white rounded-xl text-roast-900 transition flex items-center justify-center">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // Filter Handlers
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-roast-900', 'text-white');
+          b.classList.add('text-stone-600');
+        });
+        btn.classList.add('bg-roast-900', 'text-white');
+        btn.classList.remove('text-stone-600');
+
+        const cat = btn.dataset.category;
+        if (cat === 'all') {
+          renderProducts(products);
+        } else {
+          renderProducts(products.filter(p => p.category === cat));
+        }
+      });
+    });
+
+    // Cart Operations
+    function addToCart(productId) {
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        const product = products.find(p => p.id === productId);
+        cart.push({ ...product, quantity: 1 });
+      }
+      updateCartUI();
+      openCart();
+    }
+
+    function changeQuantity(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (item) {
+        item.quantity += delta;
+        if (item.quantity <= 0) {
+          cart = cart.filter(i => i.id !== productId);
+        }
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const cartCount = document.getElementById('cartCount');
+      const cartTotal = document.getElementById('cartTotal');
+      const container = document.getElementById('cartItemsContainer');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+      cartCount.innerText = totalItems;
+      cartTotal.innerText = `${totalPrice} ₺`;
+
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="text-center text-stone-400 py-12 text-sm">Sepetiniz henüz boş.</p>';
+      } else {
+        container.innerHTML = cart.map(item => `
+          <div class="flex items-center justify-between p-3 bg-stone-50 rounded-2xl border border-stone-100">
+            <div class="flex items-center gap-3">
+              <img src="${item.image}" class="w-12 h-12 object-cover rounded-xl" />
+              <div>
+                <h4 class="text-xs font-bold text-roast-900 leading-tight">${item.name}</h4>
+                <span class="text-xs text-stone-500 font-semibold">${item.price} ₺</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="changeQuantity(${item.id}, -1)" class="w-7 h-7 bg-white rounded-lg border text-xs font-bold hover:bg-stone-100 flex items-center justify-center">-</button>
+              <span class="text-xs font-bold w-4 text-center">${item.quantity}</span>
+              <button onclick="changeQuantity(${item.id}, 1)" class="w-7 h-7 bg-white rounded-lg border text-xs font-bold hover:bg-stone-100 flex items-center justify-center">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      lucide.createIcons();
+    }
+
+    // Drawer Controls
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const cartBtn = document.getElementById('cartBtn');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+
+    function openCart() {
+      cartDrawer.classList.remove('translate-x-full');
+      cartBackdrop.classList.remove('hidden');
+    }
+
+    function closeCart() {
+      cartDrawer.classList.add('translate-x-full');
+      cartBackdrop.classList.add('hidden');
+    }
+
+    cartBtn.addEventListener('click', openCart);
+    closeCartBtn.addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', closeCart);
+
+    // Init
+    renderProducts(products);
+    lucide.createIcons();
+  </script>
+</body>
+</html>
